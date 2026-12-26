@@ -188,12 +188,36 @@ if (F) F.innerHTML = D.disciplines.map(d => `<button class="chip" aria-pressed="
 F && F.querySelectorAll("button").forEach(b => b.onclick = () => select(sel && sel.kind === "fam" && sel.id === b.dataset.d ? null : { kind: "fam", id: b.dataset.d }));
 
 /* ---------- experience and project cards ---------- */
-const card = it => `<article class="card"><h3>${esc(it.title)}</h3>
+const gal = it => it.imgs && it.imgs.length ? `<div class="car" data-c="${it.id}" data-i="0">
+  <button class="lead${/drawing|micrograph|plot/.test(it.imgs[0]) ? " fit" : ""}" data-g="${it.id}" data-i="0" aria-label="View image"><img src="${it.imgs[0]}" alt="" loading="lazy"></button>
+  ${it.imgs.length > 1 ? `<button class="car-p" aria-label="Previous image">‹</button><button class="car-n" aria-label="Next image">›</button>
+  <div class="car-d">${it.imgs.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}</div>` : "";
+const card = it => `<article class="card${it.imgs ? " has-img" : ""}"><h3>${esc(it.title)}</h3>
   <div class="when">${esc([it.org, it.when].filter(Boolean).join(" · "))}</div>
   <ul>${it.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-  <div class="tags">${skillsOf(it.id).map(s => `<span class="pill">${esc(s.name)}</span>`).join("")}</div></article>`;
+  <div class="tags">${skillsOf(it.id).map(s => `<span class="pill">${esc(s.name)}</span>`).join("")}</div>${it.imgs ? `<div class="media">${gal(it)}</div>` : ""}</article>`;
 document.getElementById("exp-cards").innerHTML = D.items.filter(i => i.type === "job").map(card).join("");
 document.getElementById("proj-cards").innerHTML = D.items.filter(i => i.type === "project").map(card).join("");
+
+/* ---------- lightbox ---------- */
+const LB = document.createElement("div");
+LB.className = "lb"; LB.hidden = true;
+LB.innerHTML = `<button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous">‹</button><img alt=""><button class="lb-n" aria-label="Next">›</button><div class="lb-c"></div>`;
+document.body.appendChild(LB);
+let lbG = null, lbI = 0;
+const lbShow = () => { const a = item[lbG].imgs; lbI = (lbI + a.length) % a.length; LB.querySelector("img").src = a[lbI];
+  LB.querySelector(".lb-c").textContent = a.length > 1 ? `${lbI + 1} / ${a.length}` : "";
+  LB.querySelectorAll(".lb-p,.lb-n").forEach(b => b.hidden = a.length < 2); };
+const lbClose = () => { LB.hidden = true; document.body.style.overflow = ""; };
+document.getElementById("proj-cards").addEventListener("click", e => {
+  const step = e.target.closest(".car-p,.car-n");
+  if (step) { const c = step.closest(".car"), a = item[c.dataset.c].imgs; let i = (+c.dataset.i + (step.classList.contains("car-n") ? 1 : -1) + a.length) % a.length;
+    c.dataset.i = i; const l = c.querySelector(".lead"); l.dataset.i = i; l.querySelector("img").src = a[i]; l.classList.toggle("fit", /drawing|micrograph|plot/.test(a[i]));
+    c.querySelectorAll(".car-d i").forEach((d, k) => d.classList.toggle("on", k === i)); return; }
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  lbG = b.dataset.g; lbI = +b.dataset.i; lbShow(); LB.hidden = false; document.body.style.overflow = "hidden"; });
+LB.addEventListener("click", e => { if (e.target.closest(".lb-p")) { lbI--; lbShow(); } else if (e.target.closest(".lb-n")) { lbI++; lbShow(); } else if (e.target.tagName !== "IMG") lbClose(); });
+document.addEventListener("keydown", e => { if (LB.hidden) return; if (e.key === "Escape") { lbClose(); e.stopImmediatePropagation(); } if (e.key === "ArrowLeft") { lbI--; lbShow(); } if (e.key === "ArrowRight") { lbI++; lbShow(); } }, true);
 
 select(null);
 }

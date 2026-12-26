@@ -21,13 +21,13 @@ window.SITE_DATA = {
       points: ["Mentored 140+ high school students across two MSU summer programs, including cleanroom semiconductor fabrication.",
                "Supported students in Siemens NX CAD, learning unfamiliar software independently.",
                "Monitored cleanroom safety as students performed photolithography."] },
-    { id: "robot", type: "project", short: "ME 250 robot", title: "ME 250 competition robot", org: "Team 114, University of Michigan", when: "Fall 2026",
+    { id: "robot", type: "project", imgs: ["img/robot-driving.jpg", "img/robot-endmill.jpg", "img/robot-drawing-1.jpg", "img/robot-drawing-2.jpg"], short: "ME 250 robot", title: "ME 250 competition robot", org: "Team 114, University of Michigan", when: "Fall 2026",
       points: ["Designed and built a competition robot on a four-person team, from concept to finished machine in 15 weeks.",
                "Machined aluminum and steel parts on manual mills and lathes from engineering drawings."] },
-    { id: "rig", type: "project", short: "Equipment rig", title: "Laboratory equipment movement rig", org: "", when: "",
+    { id: "rig", type: "project", imgs: ["img/rig-imager.jpg"], short: "Equipment rig", title: "Laboratory equipment movement rig", org: "", when: "",
       points: ["Designed a restraint system for a 180 lb ImageXpress Micro imager using rigid, flexible, and foam elements.",
                "Used free-body static analysis to replace unnecessary ratchet straps with fatigue-reducing elastic cords."] },
-    { id: "labs", type: "project", short: "MSU labs", title: "Metallurgic testing labs", org: "Michigan State University", when: "2024 – 2026",
+    { id: "labs", type: "project", imgs: ["img/lab-charpy.jpg", "img/lab-micrographs.png", "img/lab-hardness-plot.png"], short: "MSU lab course", title: "Metal testing lab course", org: "Michigan State University", when: "2024 – 2026",
       points: ["Charpy impact tests to classify the ductile-to-brittle transition temperature of metals.",
                "Rockwell and Vickers hardness testing of cold-worked and annealed samples.",
                "Optical and electron microscopy of fracture surfaces; tensile testing on a universal testing machine."] },
@@ -116,6 +116,10 @@ window.COURSE_DATA = {
     { id: "math450", short: "MATH 450", term: "w27", status: "inprogress", area: "math", code: "MATH 450",title: "Advanced math for engineers I", desc: "Vector calculus, Fourier series and PDEs." },
     { id: "engr161", short: "ENGR 161", term: "w27", status: "inprogress", area: "comp", code: "ENGR 161",title: "MATLAB",                       desc: "Programming in MATLAB.", item: "engr161" },
 
+    { id: "me350", short: "ME 350",   term: "f27", status: "planned",    area: "des",  code: "ME 350",  title: "Design and manufacturing II",  desc: "Analysis, synthesis and selection of mechanisms, machine components and their manufacturing processes, with a semester-long team design-build-test project." },
+    { id: "me360", short: "ME 360",   term: "f27", status: "planned",    area: "mech", code: "ME 360",  title: "Modeling, analysis and control of dynamic systems", desc: "Modeling and analysis of mechanical and electromechanical systems, Laplace transforms, stability and an introduction to feedback control." },
+    { id: "me335", short: "ME 335",   term: "w28", status: "planned",    area: "therm",code: "ME 335",  title: "Heat transfer",                desc: "Conduction, convection and radiation; heat diffusion equation; thermal circuit modeling; extended surfaces; lumped capacitance; convection boundary layers." },
+    { id: "eecs314", short: "EECS 314", term: "f27", status: "planned",    area: "lab",  code: "EECS 314", title: "Electrical circuits, systems and applications", desc: "Circuit analysis, electronics and electrical systems for non-EE majors." },
     { id: "me451", short: "ME 451",   term: "f27", status: "planned",    area: "mat",  code: "ME 451",  title: "Properties of advanced materials", desc: "Mechanical behavior and degradation of polymer-, metal- and ceramic-matrix composites in design." },
     { id: "me512", short: "ME 512",   term: "f27", status: "planned",    area: "mech", code: "ME 512",  title: "Theory of elasticity",         desc: "Airy stress functions, fields at discontinuities, dislocations, contact and crack problems, thermoelasticity." },
     { id: "me305", short: "ME 305",   term: "f27", status: "interested", area: "comp", code: "ME 305",  title: "Intro to finite elements",     desc: "Finite element theory and practice in 1D, 2D and 3D, applied to stress analysis and vibrations, with commercial FEA software." },
@@ -142,6 +146,6 @@ window.COURSE_DATA = {
     ["me211","me305"],["me211","me311"],["diffeq","me311"],["me382","me451"],
     ["me311","me412"],["me311","me512"],["me311","me516"],["me311","me505"],
     ["me211","me511"],["math450","me511"],["me511","me519"],
-    ["me320","me450"],["me395","me450"],["me395","me495"]
+    ["me250","me350"],["me240","me350"],["me211","me350"],["me350","me450"],["me240","me360"],["eecs314","me360"],["physics","eecs314"],["diffeq","me360"],["me360","me450"],["me320","me335"],["thermo","me335"],["me320","me450"],["me395","me450"],["me395","me495"]
   ]
 };
