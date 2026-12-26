@@ -31,9 +31,18 @@ window.SITE_DATA = {
       points: ["Charpy impact tests to classify the ductile-to-brittle transition temperature of metals.",
                "Rockwell and Vickers hardness testing of cold-worked and annealed samples.",
                "Optical and electron microscopy of fracture surfaces; tensile testing on a universal testing machine."] },
-    { id: "me211", type: "course", short: "ME 211", title: "ME 211: Intro to Solid Mechanics", org: "University of Michigan", when: "Fall 2026", points: [] },
-    { id: "me240", type: "course", short: "ME 240", title: "ME 240: Dynamics and Vibrations", org: "University of Michigan", when: "Fall 2026", points: [] },
-    { id: "me250", type: "course", short: "ME 250", title: "ME 250: Design and Manufacturing I", org: "University of Michigan", when: "Fall 2026", points: [] }
+    { id: "me211", type: "course", short: "ME 211", title: "ME 211: Intro to Solid Mechanics", org: "University of Michigan", when: "Fall 2026",
+      points: ["Axial loading, torsion, bending, and stress and strain transformation."] },
+    { id: "me240", type: "course", short: "ME 240", title: "ME 240: Dynamics and Vibrations", org: "University of Michigan", when: "Fall 2026",
+      points: ["Particle and rigid-body kinematics and kinetics, and vibrations."] },
+    { id: "me250", type: "course", short: "ME 250", title: "ME 250: Design and Manufacturing I", org: "University of Michigan", when: "Fall 2026",
+      points: ["Design process, engineering drawings and GD&T, machining, and process selection."] },
+    { id: "engr161", type: "course", short: "ENGR 161", title: "ENGR 161: MATLAB", org: "University of Michigan", when: "Winter 2027",
+      points: ["Programming in MATLAB."] },
+    { id: "pycourse", type: "course", short: "Python course", title: "Intro to programming in Python", org: "Michigan State University", when: "2024 – 2026",
+      points: ["Introductory programming in Python."] },
+    { id: "statscourse", type: "course", short: "Stats course", title: "Probability and statistics", org: "Michigan State University", when: "2024 – 2026",
+      points: ["Probability, distributions, estimation, and hypothesis testing."] }
   ],
 
   skills: [
@@ -54,16 +63,16 @@ window.SITE_DATA = {
     { id: "sw",       d: "des",   name: "SolidWorks",                   lv: 3, used: ["robot"] },
     { id: "nx",       d: "des",   name: "Siemens NX",                   lv: 3, used: ["fse"] },
     { id: "draw",     d: "des",   name: "Engineering drawings",         lv: 3, used: ["robot", "me250"] },
-    { id: "gdt",      d: "des",   name: "GD&T",                         lv: 2, used: ["robot", "me250"] },
+    { id: "gdt",      d: "des",   name: "GD&T",                         lv: 2, used: ["me250"] },
     { id: "mill",     d: "des",   name: "Manual milling",               lv: 3, used: ["robot"] },
     { id: "lathe",    d: "des",   name: "Lathe / turning",              lv: 3, used: ["robot"] },
-    { id: "process",  d: "des",   name: "Process selection",            lv: 2, used: ["me250"] },
+    { id: "process",  d: "des",   name: "Process selection",            lv: 2, used: ["me250", "robot"] },
     { id: "assy",     d: "des",   name: "Mechanical assembly",          lv: 3, used: ["robot"] },
 
-    { id: "matlab",   d: "comp",  name: "MATLAB",                       lv: 2, used: [] },
-    { id: "python",   d: "comp",  name: "Python",                       lv: 2, used: [] },
+    { id: "matlab",   d: "comp",  name: "MATLAB",                       lv: 2, used: ["engr161"] },
+    { id: "python",   d: "comp",  name: "Python",                       lv: 2, used: ["pycourse"] },
     { id: "excel",    d: "comp",  name: "Excel",                        lv: 3, used: ["labs"] },
-    { id: "stats",    d: "comp",  name: "Engineering statistics",       lv: 2, used: ["labs"] },
+    { id: "stats",    d: "comp",  name: "Engineering statistics",       lv: 2, used: ["labs", "statscourse"] },
     { id: "makecode", d: "comp",  name: "MakeCode / micro:bit",         lv: 3, used: ["winst"] },
     { id: "r1",       d: "comp",  name: "Robot calibration (R1)",       lv: 2, used: ["icode"] },
 
@@ -90,11 +99,11 @@ window.COURSE_DATA = {
   courses: [
     { id: "calc",     short: "Calculus",     term: "msu", status: "taken", area: "math",  code: "MATH",         title: "Calculus I–III",                desc: "Single-variable, multivariable and vector calculus." },
     { id: "diffeq",   short: "Diff eq",     term: "msu", status: "taken", area: "math",  code: "MATH 216",     title: "Differential equations",        desc: "Ordinary differential equations and linear systems." },
-    { id: "stats",    short: "Stats",    term: "msu", status: "taken", area: "math",  code: "STATS 412",    title: "Probability and statistics",    desc: "Probability, distributions, estimation and hypothesis testing." },
+    { id: "stats",    short: "Stats",    term: "msu", status: "taken", area: "math",  code: "STATS 412",    title: "Probability and statistics",    desc: "Probability, distributions, estimation and hypothesis testing.", item: "statscourse" },
     { id: "physics",  short: "Physics",      term: "msu", status: "taken", area: "lab",   code: "PHYSICS",      title: "General physics I–II",          desc: "Mechanics, electricity and magnetism." },
     { id: "matsci",   short: "MSE 250",      term: "msu", status: "taken", area: "mat",   code: "MSE 250",      title: "Materials science and engineering", desc: "Structure, properties and processing of materials, with hands-on testing labs." },
     { id: "thermo",   short: "ME 235",       term: "msu", status: "taken", area: "therm", code: "ME 235",       title: "Thermodynamics I",              desc: "First and second laws, properties of pure substances, cycles." },
-    { id: "eecs183",  short: "Python",       term: "msu", status: "taken", area: "comp",  code: "Python",       title: "Intro to programming in Python", desc: "Introductory programming in Python." },
+    { id: "eecs183",  short: "Python",       term: "msu", status: "taken", area: "comp",  code: "Python",       title: "Intro to programming in Python", desc: "Introductory programming in Python.", item: "pycourse" },
 
     { id: "me211", short: "ME 211",   term: "f26", status: "taken", area: "mech", code: "ME 211",   title: "Intro to solid mechanics",      desc: "Axial loading, torsion, bending, stress and strain transformation.", item: "me211" },
     { id: "me240", short: "ME 240",   term: "f26", status: "taken", area: "mech", code: "ME 240",   title: "Dynamics and vibrations",       desc: "Particle and rigid-body dynamics, vibrations.", item: "me240" },
@@ -105,7 +114,7 @@ window.COURSE_DATA = {
     { id: "me320", short: "ME 320",   term: "w27", status: "inprogress", area: "therm",code: "ME 320",  title: "Fluid mechanics",              desc: "Fluid statics, control volumes, Bernoulli, dimensional analysis, laminar and turbulent flow, boundary layers, lift and drag." },
     { id: "me395", short: "ME 395",   term: "w27", status: "inprogress", area: "lab",  code: "ME 395",  title: "Laboratory I",                 desc: "Experimentation, instrumentation, data and error analysis, and technical report writing." },
     { id: "math450", short: "MATH 450", term: "w27", status: "inprogress", area: "math", code: "MATH 450",title: "Advanced math for engineers I", desc: "Vector calculus, Fourier series and PDEs." },
-    { id: "engr161", short: "ENGR 161", term: "w27", status: "inprogress", area: "comp", code: "ENGR 161",title: "MATLAB",                       desc: "Programming in MATLAB." },
+    { id: "engr161", short: "ENGR 161", term: "w27", status: "inprogress", area: "comp", code: "ENGR 161",title: "MATLAB",                       desc: "Programming in MATLAB.", item: "engr161" },
 
     { id: "me451", short: "ME 451",   term: "f27", status: "planned",    area: "mat",  code: "ME 451",  title: "Properties of advanced materials", desc: "Mechanical behavior and degradation of polymer-, metal- and ceramic-matrix composites in design." },
     { id: "me512", short: "ME 512",   term: "f27", status: "planned",    area: "mech", code: "ME 512",  title: "Theory of elasticity",         desc: "Airy stress functions, fields at discontinuities, dislocations, contact and crack problems, thermoelasticity." },
