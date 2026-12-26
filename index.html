@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brandon Grabowski</title>
+<meta name="claude:search" content="A personal portfolio website for a mechanical engineering student, with about, experience, projects, resume and contact sections. Its centerpiece is an interactive radial skill graph of skill families and skills that can be zoomed into to reveal the jobs, projects and courses where each skill was used. Light, minimal layout with a zoomable mind map of courses taken and planned below it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Schibsted+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<style>
+.hero{padding-top:56px;padding-bottom:28px}
+.hero h1{font-size:clamp(38px,6vw,56px);letter-spacing:-.01em}
+.hero .role{font-size:clamp(18px,2.2vw,22px);color:var(--muted);margin:10px 0 18px}
+.hero .role b{color:var(--ink);font-weight:500}
+.hero .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+.btn.main{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+</style>
+<div class="wrap hero" id="top">
+  <h1>Brandon Grabowski</h1>
+  <p class="role">Mechanical engineering, <b>University of Michigan</b></p>
+  <p>Mechanical engineering junior focused on mechanics of materials and materials science, with experience in materials testing, manual machining, CAD, and STEM teaching.</p>
+  <div class="links"><a class="btn" href="resume.pdf" download="Grabowski_Resume.pdf">Download resume</a></div>
+</div>
+
+<style>
+#skills{padding-top:40px}
+.sg-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.sg-grid{grid-template-columns:minmax(0,1fr)}}
+.sg-box{position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+#sg{width:100%;height:auto;aspect-ratio:1;display:block;touch-action:manipulation;cursor:grab;user-select:none}
+#sg:active{cursor:grabbing}
+#sg text{font:11.5px "Instrument Sans",system-ui,sans-serif;fill:var(--ink)}
+#sg .orbit{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 5}
+#sg .moon-orbit{fill:none;stroke-opacity:.35;stroke-width:1}
+#sg .sys{transition:opacity .35s}
+#sg .planet circle{fill:var(--bg);stroke-width:2}
+#sg .planet-lab{font:500 12px "Schibsted Grotesk",sans-serif;fill:var(--ink)}
+#sg .moon-lab{opacity:0;transition:opacity .35s;pointer-events:none}
+#sg .sys.open .moon-lab{opacity:1}
+#sg .sys.open .planet-lab{font-size:8px}
+#sg .trunk{stroke-width:2.5;stroke-opacity:.55}
+#sg .branch{fill:none;stroke-width:1.3;stroke-opacity:.35}
+#sg .dim{opacity:.15}
+#sg .node{cursor:pointer;transition:opacity .2s}
+#sg .center circle{fill:var(--bg);stroke:var(--navy);stroke-width:2}#sg .center text{fill:var(--ink);font:500 13px "Schibsted Grotesk",sans-serif}
+#sg .fam rect{fill:var(--bg);stroke-width:1.8}#sg .fam text{fill:var(--ink);font:500 13px "Schibsted Grotesk",sans-serif}
+#sg .skill.on text{font-weight:500}
+#sg .pop rect{stroke:var(--ink);stroke-width:1;fill:var(--bg)}
+#sg .pop.job rect{stroke:var(--navy);stroke-width:2}
+#sg .pop.course rect{fill:var(--soft);stroke:var(--line)}
+#sg .pop text{font-size:11px}
+svg .node:focus{outline:none}svg .node:focus-visible{outline:2px solid var(--navy)}
+#sg .pop-link{stroke:var(--navy);stroke-width:1.2;stroke-dasharray:3 3}
+.zbar{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.zbar button{width:40px;height:40px;border-radius:3px;border:1px solid var(--line);background:var(--bg);font-size:18px;line-height:1}
+.zbar button.wide{width:auto;padding:0 12px;font-size:14px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.row-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font-size:15px;min-height:44px}
+.row-btn .lv,.row-btn .muted{margin-left:auto}
+.row-btn:hover{color:var(--navy)}
+.slist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:36px}
+.slist h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.slist div.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+</style>
+<section id="skills"><div class="wrap">
+  <h2>Skill graph</h2>
+    <div class="sg-grid">
+    <div>
+      <div class="sg-box">
+        <svg id="sg" role="img" aria-label="Radial graph: skill families around the center, 31 skills around them; selecting a skill shows where it was used"></svg>
+        <div class="zbar"><button id="sg-in" aria-label="Zoom in">+</button><button id="sg-out" aria-label="Zoom out">−</button><button id="sg-reset" class="wide">Reset</button></div>
+      </div>
+    </div>
+    <aside class="panel" id="sg-panel" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<style>
+.status-key{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px;color:var(--muted)}
+.status-key span{display:inline-flex;align-items:center;gap:6px}
+.status-key svg{width:18px;height:18px}
+.cm-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:980px){.cm-layout{grid-template-columns:minmax(0,1fr)}}
+.cm-box{position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--bg)}
+#cm{width:100%;height:min(82vh,900px);display:block;touch-action:none;cursor:grab;user-select:none}
+#cm:active{cursor:grabbing}
+#cm text{font:14px "Instrument Sans",system-ui,sans-serif;fill:var(--ink)}
+#cm .ring{fill:none;stroke:var(--line);stroke-dasharray:2 5}
+#cm .ring-hit{fill:transparent;stroke:none;cursor:pointer}
+#cm .ring-lab{cursor:pointer;font-size:12.5px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#cm .trunk{stroke-width:3;stroke-opacity:.5}
+#cm .branch{fill:none;stroke-width:1.3;stroke-opacity:.35;transition:opacity .2s}
+#cm .node{cursor:pointer;transition:opacity .2s}
+#cm .dim{opacity:.14}
+#cm .hubc circle{fill:var(--bg);stroke:var(--navy);stroke-width:2}#cm .hubc text{fill:var(--ink);font:500 14px "Schibsted Grotesk",sans-serif}
+#cm .hub rect{fill:var(--bg);stroke-width:1.8}#cm .hub text{fill:var(--ink);font:500 14px "Schibsted Grotesk",sans-serif}
+#cm .course circle{stroke:var(--ac);stroke-width:2;fill:var(--bg)}
+#cm .course.taken circle{fill:var(--ac)}
+#cm .course.inprogress circle{stroke-width:4}
+#cm .course.interested circle{stroke-dasharray:3 2.5;stroke-width:1.6}
+#cm .course.interested text,#cm .course.planned text{fill:var(--muted)}
+#cm .course.sel text{font-weight:500;fill:var(--ink)}
+#cm .pre{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-dasharray:5 4;opacity:0;transition:opacity .2s}
+#cm .pre.shown{opacity:.35}#cm .pre.on{opacity:1;stroke-width:2.2}
+#cm .arrowhead{fill:var(--navy)}
+svg .node:focus{outline:none}svg .node:focus-visible{outline:2px solid var(--navy)}
+
+#cm .hide{opacity:0!important;pointer-events:none}
+#cm .ring{transition:stroke .3s,opacity .45s}#cm .ring.sel{stroke:var(--navy);stroke-dasharray:none;stroke-width:1.5}
+#cm-terms .row-btn[aria-pressed=true]{font-weight:500;color:var(--navy);border-bottom-color:var(--navy)}
+.kvs{margin-top:8px}
+.kv{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.kv .pill{margin:0 6px 6px 0}
+
+#cm .node,#cm .branch,#cm .trunk,#cm .pre{transition:opacity .45s}
+.chips .sep{width:1px;background:var(--line);margin:0 6px}
+</style>
+<section id="courses"><div class="wrap">
+  <h2>Course map</h2>
+  <div class="status-key">
+    <span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="var(--muted)" stroke="var(--muted)" stroke-width="2"/></svg>Taken</span>
+    <span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="var(--muted)" stroke-width="4"/></svg>In progress</span>
+    <span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="var(--muted)" stroke-width="2"/></svg>Planned</span>
+    <span><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>Interested</span>
+    <button class="chip" id="t-int" aria-pressed="true">Show interested</button>
+    <button class="chip" id="t-pre" aria-pressed="false">Show prerequisites</button>
+  </div>
+  <div class="cm-layout" style="margin-top:14px">
+    <div class="cm-box">
+      <svg id="cm" role="img" aria-label="Mind map of courses grouped by subject area, with rings for each term"></svg>
+      <div class="zbar"><button id="cm-in" aria-label="Zoom in">+</button><button id="cm-out" aria-label="Zoom out">−</button><button id="cm-reset" class="wide">Reset</button></div>
+    </div>
+    <aside class="panel"><div id="cm-terms" role="group" aria-label="Semesters" aria-live="polite"></div></aside>
+  </div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:3px;padding:20px}
+.card .when{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:6px}
+.card .tags{margin-top:10px}
+</style>
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="cards" id="exp-cards"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="cards" id="proj-cards"></div>
+</div></section>
+
+<style>
+#contact .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+#contact .k{font-size:13px;color:var(--muted)}
+#contact .v{font-size:17px;overflow-wrap:anywhere}
+</style>
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <div class="grid">
+    <div><div class="k">Email</div><div class="v"><a href="mailto:grbrand@umich.edu">grbrand@umich.edu</a></div></div>
+    <div><div class="k">Resume</div><div class="v"><a href="resume.pdf">Download PDF</a></div></div>
+    
+    <div><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/brandon-grabowski-042539366" target="_blank" rel="noopener">brandon-grabowski</a></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Brandon Grabowski · Ann Arbor, Michigan</div></footer>
+
+<script src="data.js"></script>
+<script src="zoom.js"></script>
+<script src="skillgraph.js"></script>
+<script src="coursegraph.js"></script>
+</body>
+</html>
