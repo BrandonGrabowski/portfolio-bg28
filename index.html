@@ -60,6 +60,7 @@ svg .node:focus{outline:none}svg .node:focus-visible{outline:2px solid var(--nav
 .zbar{position:absolute;top:10px;right:10px;display:flex;gap:6px}
 .zbar button{width:40px;height:40px;border-radius:3px;border:1px solid var(--line);background:var(--bg);font-size:18px;line-height:1}
 .zbar button.wide{width:auto;padding:0 12px;font-size:14px}
+@media(max-width:600px){.zbar{position:static;justify-content:flex-end;padding:0 10px 10px}}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
 .row-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font-size:15px;min-height:44px}
 .row-btn .lv,.row-btn .muted{margin-left:auto}
