@@ -19,7 +19,6 @@ const RH = 138, R0 = 282, RSTEP = 62, TOPGAP = 0.42;          // hub radius, fir
 const ringR = i => R0 + i * RSTEP;
 const up = id => CD.prereqs.filter(p => p[1] === id).map(p => p[0]);
 const down = id => CD.prereqs.filter(p => p[0] === id).map(p => p[1]);
-function chain(id, f, seen = new Set()) { for (const n of f(id)) if (!seen.has(n)) { seen.add(n); chain(n, f, seen); } return seen; }
 
 const svg = document.getElementById("cm");
 const tInt = document.getElementById("t-int"), tPre = document.getElementById("t-pre");
@@ -116,7 +115,7 @@ svg.addEventListener("click", () => { if (!zoom.wasDrag() && locked) { locked = 
 
 function update() {
   const id = locked || hover;
-  const on = id ? new Set([id, ...chain(id, up), ...chain(id, down)]) : null;
+  const on = id ? new Set([id, ...up(id), ...down(id)]) : null;
   svg.querySelectorAll(".course").forEach(g => { g.classList.toggle("dim", !!on && !on.has(g.dataset.id)); g.classList.toggle("sel", g.dataset.id === locked); });
   svg.querySelectorAll(".branch").forEach(p => p.classList.toggle("dim", !!on && !on.has(p.dataset.c)));
   const inTerm = new Set(vis.filter(c => !term || c.term === term).map(c => c.area));
@@ -124,7 +123,7 @@ function update() {
   svg.querySelectorAll(".hub,.trunk").forEach(e => e.classList.toggle("hide", !!term && !inTerm.has(e.dataset.area)));
   svg.querySelectorAll("[data-ring]").forEach(e => { e.classList.toggle("sel", e.dataset.ring === term); e.classList.toggle("hide", !!term && e.dataset.ring !== term && e.tagName !== "circle"); });
   svg.querySelectorAll(".pre").forEach(p => {
-    const [a, b] = p.dataset.e.split("|"), hit = !!on && on.has(a) && on.has(b);
+    const [a, b] = p.dataset.e.split("|"), hit = !!id && (a === id || b === id);
     p.classList.toggle("on", hit); p.classList.toggle("shown", showPre || hit);
     p.classList.toggle("hide", !!term && (byId[a].term !== term || byId[b].term !== term));
   });
